@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy National Girlfriend Day!</title>
+    <style>
+        body {
+            background-color: #ffe6eb;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 40px 20px;
+            color: #592535;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+        /* Floating background hearts */
+        .bg-heart {
+            position: absolute;
+            color: rgba(255, 71, 126, 0.15);
+            font-size: 24px;
+            animation: float 6s linear infinite;
+            bottom: -50px;
+            z-index: -1;
+        }
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(255, 105, 135, 0.2);
+            position: relative;
+        }
+        h1 {
+            color: #ff477e;
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+        .photo-box {
+            width: 100%;
+            height: 300px;
+            background-color: #ffd1dc;
+            border-radius: 15px;
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .photo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .message {
+            font-size: 1.1em;
+            line-height: 1.6;
+            margin: 20px 0;
+            color: #6b3042;
+        }
+        .main-heart {
+            font-size: 3em;
+            color: #ff477e;
+            animation: pulse 1.5s infinite;
+            display: inline-block;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+        /* Interactive Section */
+        .quiz-section {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px dashed #ffd1dc;
+        }
+        .quiz-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .btn-container {
+            position: relative;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+        .btn {
+            padding: 10px 25px;
+            font-size: 1em;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s ease;
+        }
+        .btn-yes {
+            background-color: #ff477e;
+            color: white;
+            box-shadow: 0 4px 10px rgba(255, 71, 126, 0.3);
+        }
+        .btn-yes:hover {
+            transform: scale(1.1);
+        }
+        .btn-no {
+            background-color: #b0a0a5;
+            color: white;
+            position: absolute;
+        }
+        /* Music Control */
+        .music-control {
+            margin-top: 20px;
+            background: none;
+            border: 1px solid #ff477e;
+            color: #ff477e;
+            padding: 5px 15px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="main-heart">&hearts;</div>
+        <h1>Happy National Girlfriend Day!</h1>
+        <p>To the most special person in my life</p>
+        
+        <div class="photo-box">
+            <img src="photo.jpg" alt="Her Photo">
+        </div>
+
+        <div class="message">
+            <p>Thank you for bringing so much joy, laughter, and love into my world every single day. You mean everything to me!</p>
+        </div>
+
+        <!-- Interactive Question Section -->
+        <div class="quiz-section">
+            <p class="quiz-title" id="questionText">Do you love me as much as I love you? 🤔</p>
+            <div class="btn-container" id="btnContainer">
+                <button class="btn btn-yes" onclick="selectYes()">Yes! ❤️</button>
+                <button class="btn btn-no" id="noBtn" onmouseover="moveNoButton()" onclick="moveNoButton()">No 💔</button>
+            </div>
+        </div>
+
+        <!-- Hidden Background Music (Add your music link below) -->
+        <audio id="bgSong" loop>
+            <source src="song.mp3" type="audio/mpeg">
+        </audio>
+        <button class="music-control" onclick="toggleMusic()" id="musicBtn">🎵 Play Music</button>
+    </div>
+
+    <script>
+        // Music Play/Pause Toggle
+        function toggleMusic() {
+            const song = document.getElementById('bgSong');
+            const btn = document.getElementById('musicBtn');
+            if (song.paused) {
+                song.play().catch(e => alert("Please add a working song.mp3 file path to play music!"));
+                btn.innerHTML = "⏸️ Pause Music";
+            } else {
+                song.pause();
+                btn.innerHTML = "🎵 Play Music";
+            }
+        }
+
+        // Runaway "No" Button
+        function moveNoButton() {
+            const noBtn = document.getElementById('noBtn');
+            const container = document.getElementById('btnContainer');
+            
+            // Generate random positions within the container limits
+            const containerWidth = container.offsetWidth - noBtn.offsetWidth;
+            const containerHeight = 150; // allow moving up/down slightly
+            
+            const randomX = Math.floor(Math.random() * containerWidth) - (containerWidth / 2);
+            const randomY = Math.floor(Math.random() * containerHeight) - 75;
+
+            noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+        }
+
+        // When she clicks "Yes"
+        function selectYes() {
+            document.getElementById('questionText').innerHTML = "Yay! I knew it! 🥰 Happy Anniversary / Valentine / Girlfriend day! 🎉";
+            document.getElementById('btnContainer').innerHTML = "<h3 style='color:#ff477e;'>You're stuck with me forever! 💖</h3>";
+            
+            // Trigger automatic music play on interaction
+            const song = document.getElementById('bgSong');
+            song.play().catch(e => {});
+            document.getElementById('musicBtn').innerHTML = "⏸️ Pause Music";
+        }
+
+        // Background Hearts Generator
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('bg-heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 3 + 's';
+            heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => { heart.remove(); }, 6000);
+        }
+        setInterval(createHeart, 400);
+    </script>
+</body>
+</html>
